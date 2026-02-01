@@ -28,6 +28,7 @@ class EnvironmentPaths:
     verifier_dir: Path = logs_dir / "verifier"
     tests_dir: Path = Path("/tests")
     solution_dir: Path = Path("/solution")
+    reference_dir: Path = Path("/reference")
     reward_text_path: Path = verifier_dir / "reward.txt"
     reward_json_path: Path = verifier_dir / "reward.json"
 

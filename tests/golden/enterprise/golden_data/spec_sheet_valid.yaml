@@ -1,0 +1,79 @@
+version: "1.0"
+technical_specifications:
+  hardware:
+    gpu_required: false
+    gpu_type: null
+    min_memory_mb: 2048
+    min_storage_mb: 10240
+    tensor_cores: false
+  software:
+    python_version: "3.12"
+    docker_version: "24.0"
+    required_packages:
+      - "fastapi>=0.100.0"
+      - "uvicorn>=0.23.0"
+      - "bcrypt>=4.0.0"
+    os_requirements:
+      - "ubuntu:24.04"
+  firmware:
+    cuda_version: null
+    rocm_version: null
+    driver_requirements: []
+downloads:
+  - type: "arxiv"
+    identifier: "2301.07041"
+    target_path: "/reference/papers/attention.pdf"
+    description: "Attention Is All You Need reference paper"
+    required: false
+rubrics:
+  - id: "RUB-001"
+    category: "traceability"
+    name: "Requirements Coverage"
+    description: "Measures how well the implementation covers stated requirements"
+    dimensions:
+      - name: "completeness"
+        weight: 0.4
+        scoring_criteria:
+          "0": "No requirements implemented"
+          "0.5": "Some requirements implemented"
+          "1.0": "All requirements implemented"
+      - name: "correctness"
+        weight: 0.6
+        scoring_criteria:
+          "0": "Implementation incorrect"
+          "0.5": "Partially correct"
+          "1.0": "Fully correct"
+  - id: "RUB-002"
+    category: "success_criteria"
+    name: "Success Metrics"
+    description: "Measures achievement of success criteria"
+    dimensions:
+      - name: "threshold_met"
+        weight: 1.0
+        scoring_criteria:
+          "0": "Below threshold"
+          "0.5": "Near threshold"
+          "1.0": "At or above threshold"
+  - id: "RUB-003"
+    category: "functional_specs"
+    name: "Functional Compliance"
+    description: "Measures compliance with functional specifications"
+    dimensions:
+      - name: "spec_compliance"
+        weight: 1.0
+        scoring_criteria:
+          "0": "Non-compliant"
+          "0.5": "Partially compliant"
+          "1.0": "Fully compliant"
+feature_constraints:
+  - id: "FEAT-001"
+    feature: "authentication"
+    constraint_type: "required"
+    description: "User authentication must be implemented"
+    dependencies: []
+  - id: "FEAT-002"
+    feature: "rate_limiting"
+    constraint_type: "required"
+    description: "Rate limiting must be implemented"
+    dependencies:
+      - "FEAT-001"

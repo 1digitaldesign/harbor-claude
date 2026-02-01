@@ -2,6 +2,7 @@ import json
 import logging
 from pathlib import Path
 
+from harbor.enterprise.reference.validator import ReferenceValidator
 from harbor.environments.base import BaseEnvironment
 from harbor.models.task.task import Task
 from harbor.models.trial.paths import EnvironmentPaths, TrialPaths
@@ -159,5 +160,12 @@ class Verifier:
                     self._trial_paths.reward_json_path
                 }"
             )
+
+        # Enhance rewards with reference file grounding if available
+        if self._task.reference_files.requirements or self._task.reference_files.spec_sheet:
+            enhanced_rewards = ReferenceValidator.compute_weighted_reward(
+                self._task.reference_files, rewards
+            )
+            rewards.update(enhanced_rewards)
 
         return VerifierResult(rewards=rewards)

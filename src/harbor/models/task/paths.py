@@ -43,6 +43,21 @@ class TaskPaths:
         return self.task_dir / "environment"
 
     @property
+    def reference_dir(self) -> Path:
+        """Path to the environment/reference/ directory."""
+        return self.environment_dir / "reference"
+
+    @property
+    def requirements_path(self) -> Path:
+        """Path to the requirements.yaml reference file."""
+        return self.reference_dir / "requirements.yaml"
+
+    @property
+    def spec_sheet_path(self) -> Path:
+        """Path to the spec-sheet.yaml reference file."""
+        return self.reference_dir / "spec-sheet.yaml"
+
+    @property
     def solution_dir(self) -> Path:
         """Path to the solution/ directory."""
         return self.task_dir / "solution"

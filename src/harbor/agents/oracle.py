@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from harbor.agents.base import BaseAgent
+from harbor.enterprise.oracle.sanitizer import OracleSanitizer
 from harbor.environments.base import BaseEnvironment
 from harbor.models.agent.context import AgentContext
 from harbor.models.agent.name import AgentName
@@ -81,3 +82,21 @@ class OracleAgent(BaseAgent):
         if result.return_code != 0:
             exit_code_path = self._trial_paths.agent_dir / "exit-code.txt"
             exit_code_path.write_text(str(result.return_code))
+
+        # Post-run sanitization check
+        sanitizer = OracleSanitizer()
+        sanitization_result = await sanitizer.sanitize_post_run(
+            environment=environment,
+            trial_paths=self._trial_paths,
+            task=self._task,
+        )
+        if not sanitization_result.passed:
+            self.logger.warning(
+                f"Oracle sanitization found {sanitization_result.warnings_count} warnings "
+                f"and {sanitization_result.errors_count} errors"
+            )
+            for issue in sanitization_result.issues:
+                if issue.severity == "error":
+                    self.logger.error(f"Sanitization error: {issue.message}")
+                elif issue.severity == "warning":
+                    self.logger.warning(f"Sanitization warning: {issue.message}")

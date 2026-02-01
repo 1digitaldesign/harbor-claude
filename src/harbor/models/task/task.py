@@ -2,6 +2,8 @@ from pathlib import Path
 
 from dirhash import dirhash
 
+from harbor.enterprise.reference.loader import ReferenceLoader
+from harbor.enterprise.reference.models import ReferenceFiles
 from harbor.models.task.config import TaskConfig
 from harbor.models.task.paths import TaskPaths
 
@@ -35,6 +37,7 @@ class Task:
         self.instruction = self.paths.instruction_path.read_text()
         self.config = TaskConfig.model_validate_toml(self.paths.config_path.read_text())
         self.name = self.paths.task_dir.name
+        self.reference_files = ReferenceLoader.load_reference_files(self.paths.environment_dir)
 
     @property
     def checksum(self) -> str:

@@ -1,0 +1,40 @@
+version: "1.0"
+persona: "You are a senior software architect specializing in distributed systems."
+traceability:
+  - id: "REQ-001"
+    description: "Implement user authentication system"
+    source: "Authentication Requirements"
+    verification_method: "test"
+    acceptance_criteria:
+      - "Users can register with email and password"
+      - "Users can login with valid credentials"
+      - "Invalid credentials are rejected"
+    priority: "must_have"
+    weight: 1.0
+  - id: "REQ-002"
+    description: "Implement rate limiting"
+    source: "Performance Requirements"
+    verification_method: "test"
+    acceptance_criteria:
+      - "API endpoints enforce rate limits"
+      - "Rate limit headers are included in responses"
+    priority: "should_have"
+    weight: 0.8
+success_criteria:
+  - id: "SC-001"
+    category: "functional"
+    description: "All authentication flows work correctly"
+    metric: "test_pass_rate"
+    threshold: 1.0
+    weight: 1.0
+  - id: "SC-002"
+    category: "performance"
+    description: "API response time under 200ms"
+    metric: "p99_latency_ms"
+    threshold: 200.0
+    weight: 0.8
+functional_constraints:
+  - id: "FC-001"
+    description: "Password must be hashed with bcrypt"
+    type: "behavior"
+    validation_rule: "password_hash.startswith('$2b$')"

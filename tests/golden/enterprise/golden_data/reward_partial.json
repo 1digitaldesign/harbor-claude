@@ -1,0 +1,9 @@
+{
+    "reward": 0.75,
+    "weighted_score": 0.75,
+    "traceability_score": 0.8,
+    "success_criteria_score": 0.7,
+    "functional_specs_score": 0.75,
+    "total_dimensions": 4,
+    "matched_dimensions": 4
+}
